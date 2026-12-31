@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261231-211410-5A1E-EldarFibonacciReverseAddExclusionThrough300000",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "a27d5d3bd24c642fae4bdf9130642533a59f1a8074ac068637db5efc18ff5d6a",
+      "source": {
+        "revision": "6a871b9389bae085a9d908e877d967e272ae88be",
+        "path": "README.md",
+        "sha256": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae",
+        "authors": [
+          "Amiram Eldar"
+        ],
+        "locator": "Vincenzo Librandi, OEIS A382082, revision thirty nine, lines two through six, last printed value and Amiram Eldar's comment on line six.",
+        "prior_credit": "Amiram Eldar’s March 21, 2025 comment on Vincenzo Librandi’s OEIS A382082, retained in revision 39."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $F(0)=0$, $F(1)=1$ and $F(k+2)=F(k+1)+F(k)$ for $k\\ge0$. Write $R(x)$ for the integer obtained by reversing the decimal digits of $x$, discarding leading zeros and taking $R(0)=0$. Select a Fibonacci value $x=F(k)$ if $x+R(x)$ reads the same forwards and backwards in decimal. Count equal values only once.\n\nIf a selected value $F(k)$ exceeds $12200160415121876738$, then $k>300000$. The claim does not assume such a value exists.",
+          "title": "No further Fibonacci reverse-and-add palindromes through index 300000",
+          "value": "Eldar gives a finite exclusion for every index at most 300000 whose value exceeds the last printed term. Checking the defining recurrence and decimal carry test over the entire interval is distinct from the conjecture of finiteness. The threshold is conditional on passing the test and exceeding the last printed value."
+        },
+        "zh": {
+          "statement": "设 $F(0)=0$，$F(1)=1$，对 $k\\ge0$ 定义 $F(k+2)=F(k+1)+F(k)$。把 $x$ 的十进制数字倒序，去掉前导零，所得整数记为 $R(x)$，约定 $R(0)=0$。若 $x+R(x)$ 的十进制表示正读和反读相同，就选取斐波那契数 $x=F(k)$。相同的值只计一次。\n\n若入选值 $F(k)$ 大于 $12200160415121876738$，则 $k>300000$。这里不假定存在这样的值。",
+          "title": "下标三十万以内没有新的斐波那契倒序相加回文值",
+          "value": "认证原文给出的完整有限下标范围。"
+        }
+      }
+    }
+  }
 }

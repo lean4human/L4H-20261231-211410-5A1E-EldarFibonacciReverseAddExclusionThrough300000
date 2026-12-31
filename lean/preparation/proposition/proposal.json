@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "%C A382082 The next term, F(k), has k > 3*10^5, if it exists. - _Amiram Eldar_, Mar 21 2025",
+      "id": "bound",
+      "lean_fragment": "  ∀ k : ℕ, 12200160415121876738 < Nat.fib k → librandiTest (Nat.fib k) → 300000 < k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6a871b9389bae085a9d908e877d967e272ae88be",
+  "reading": {
+    "en": {
+      "contribution": "Eldar gives a finite exclusion for every index at most 300000 whose value exceeds the last printed term. Checking the defining recurrence and decimal carry test over the entire interval is distinct from the conjecture of finiteness. The threshold is conditional on passing the test and exceeding the last printed value.",
+      "credit": "Amiram Eldar’s March 21, 2025 comment on Vincenzo Librandi’s OEIS A382082, retained in revision 39.",
+      "motivation": "Check the exact historical statement.",
+      "statement": "Let $F(0)=0$, $F(1)=1$ and $F(k+2)=F(k+1)+F(k)$ for $k\\ge0$. Write $R(x)$ for the integer obtained by reversing the decimal digits of $x$, discarding leading zeros and taking $R(0)=0$. Select a Fibonacci value $x=F(k)$ if $x+R(x)$ reads the same forwards and backwards in decimal. Count equal values only once.\n\nIf a selected value $F(k)$ exceeds $12200160415121876738$, then $k>300000$. The claim does not assume such a value exists.",
+      "title": "No further Fibonacci reverse-and-add palindromes through index 300000"
+    },
+    "zh": {
+      "contribution": "下标三十万以内没有新的斐波那契倒序相加回文值",
+      "credit": "Amiram Eldar 于 2025 年 3 月 21 日在 Vincenzo Librandi 的 OEIS A382082 添加的评论，见第 39 版。",
+      "motivation": "固定原文陈述及其数值范围。",
+      "statement": "设 $F(0)=0$，$F(1)=1$，对 $k\\ge0$ 定义 $F(k+2)=F(k+1)+F(k)$。把 $x$ 的十进制数字倒序，去掉前导零，所得整数记为 $R(x)$，约定 $R(0)=0$。若 $x+R(x)$ 的十进制表示正读和反读相同，就选取斐波那契数 $x=F(k)$。相同的值只计一次。\n\n若入选值 $F(k)$ 大于 $12200160415121876738$，则 $k>300000$。这里不假定存在这样的值。",
+      "title": "下标三十万以内没有新的斐波那契倒序相加回文值"
+    }
+  },
+  "repository": "lean4human/L4H-20261231-211410-5A1E-EldarFibonacciReverseAddExclusionThrough300000",
+  "review_scope": {
+    "boundary_cases": "Zero qualifies. The value one occurs at two indices but is a single value. The indexed exclusion includes the endpoint three hundred thousand.",
+    "correspondence": {
+      "conclusion": "No further Fibonacci reverse-and-add palindromes through index 300000",
+      "correspondence": "The predicate compares the digit list of the sum to its own reversal.",
+      "definitions": "The base-ten digit list is reversed once and decoded before adding.",
+      "hypotheses": "The indexed statement also requires that the value strictly exceed the last printed one.",
+      "reviewer": "site-review-skkkM8CAUuGPrmU0Kw-LASBsyXzCQOh8nX84TYOo1TQ",
+      "scope": "The open claim ranges over all values. The finite assertion excludes further hits up to the historical index.",
+      "source_statement": "Amiram Eldar’s March 21, 2025 comment on Vincenzo Librandi’s OEIS A382082, retained in revision 39."
+    },
+    "dependencies": "Mathlib Fibonacci numbers, natural digit lists, base-ten digit decoding and finite sets.",
+    "domains": "Fibonacci values and nonnegative decimal integers.",
+    "nonvacuity": "Zero and the example one hundred forty-four both qualify, so the decimal predicate is realized.",
+    "preparer": "site-publication-6a871b9389bae085a9d908e877d967e272ae88be",
+    "reviewer": "site-review-skkkM8CAUuGPrmU0Kw-LASBsyXzCQOh8nX84TYOo1TQ",
+    "source_sha256": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae",
+    "target_digest": "a27d5d3bd24c642fae4bdf9130642533a59f1a8074ac068637db5efc18ff5d6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amiram Eldar"
+    ],
+    "locator": "Vincenzo Librandi, OEIS A382082, revision thirty nine, lines two through six, last printed value and Amiram Eldar's comment on line six.",
+    "path": "README.md",
+    "prior_credit": "Amiram Eldar’s March 21, 2025 comment on Vincenzo Librandi’s OEIS A382082, retained in revision 39.",
+    "revision": "6a871b9389bae085a9d908e877d967e272ae88be",
+    "sha256": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae"
+  },
+  "source_digest": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae",
+  "sources": {
+    "README.md": {
+      "sha256": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.Data.Set.Finite.Basic\n\ndef librandiRev (x : ℕ) : ℕ := Nat.ofDigits 10 (Nat.digits 10 x).reverse\n\ndef librandiTest (x : ℕ) : Prop :=\n  let y := x + librandiRev x\n  (Nat.digits 10 y).reverse = Nat.digits 10 y\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 12200160415121876738 < Nat.fib k → librandiTest (Nat.fib k) → 300000 < k\n",
+    "state": "preparing",
+    "target_digest": "a27d5d3bd24c642fae4bdf9130642533a59f1a8074ac068637db5efc18ff5d6a"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The last listed value at index 93 is outside the strict value premise. Index 300,000 is included in the exclusion.",
+      "clause": "bound",
+      "conclusion": "Every hit satisfying the premises must occur strictly after index 300,000.",
+      "definitions": "The threshold is the last distinct value printed in the frozen sequence, and the test is one decimal reversal and addition.",
+      "dependencies": "Strict increase after index two allows the source’s first-further-hit statement to exclude all earlier hits above the value cutoff.",
+      "hypotheses": "The value must strictly exceed the last listed value and its reverse-and-add output must be a palindrome.",
+      "nonvacuity": "Many later indices have values exceeding the threshold, so the threshold does not make the finite test empty.",
+      "quantifiers": "The target ranges over every natural Fibonacci index and has a strict lower bound on the index of any further hit.",
+      "scope_and_credit": "Amiram Eldar’s dated comment supplies the index assertion, with Vincenzo Librandi credited for the parent sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ba1b5ae31a6a41c972b55f9edf287ccf630f11facaceb9b132dc9b29c61a4b28",
+  "repository": "lean4human/L4H-20261231-211410-5A1E-EldarFibonacciReverseAddExclusionThrough300000",
+  "reviewer_operation": "site-review-skkkM8CAUuGPrmU0Kw-LASBsyXzCQOh8nX84TYOo1TQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen list identifies the threshold value, and line six asserts that the next qualifying Fibonacci index must exceed 300,000 if there is one. The Lean threshold is strict and the monotonicity of Fibonacci values in this region makes the first-further-hit wording equivalent to the full bounded exclusion.",
+  "source_digest": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae",
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "a27d5d3bd24c642fae4bdf9130642533a59f1a8074ac068637db5efc18ff5d6a",
-      "source": {
-        "revision": "6a871b9389bae085a9d908e877d967e272ae88be",
-        "path": "README.md",
-        "sha256": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae",
-        "authors": [
-          "Amiram Eldar"
-        ],
-        "locator": "Vincenzo Librandi, OEIS A382082, revision thirty nine, lines two through six, last printed value and Amiram Eldar's comment on line six.",
-        "prior_credit": "Amiram Eldar’s March 21, 2025 comment on Vincenzo Librandi’s OEIS A382082, retained in revision 39."
-      },
       "reading": {
         "en": {
           "statement": "Let $F(0)=0$, $F(1)=1$ and $F(k+2)=F(k+1)+F(k)$ for $k\\ge0$. Write $R(x)$ for the integer obtained by reversing the decimal digits of $x$, discarding leading zeros and taking $R(0)=0$. Select a Fibonacci value $x=F(k)$ if $x+R(x)$ reads the same forwards and backwards in decimal. Count equal values only once.\n\nIf a selected value $F(k)$ exceeds $12200160415121876738$, then $k>300000$. The claim does not assume such a value exists.",
@@ -35,7 +23,43 @@
           "title": "下标三十万以内没有新的斐波那契倒序相加回文值",
           "value": "认证原文给出的完整有限下标范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Zero qualifies. The value one occurs at two indices but is a single value. The indexed exclusion includes the endpoint three hundred thousand.",
+        "correspondence": {
+          "conclusion": "No further Fibonacci reverse-and-add palindromes through index 300000",
+          "correspondence": "The predicate compares the digit list of the sum to its own reversal.",
+          "definitions": "The base-ten digit list is reversed once and decoded before adding.",
+          "hypotheses": "The indexed statement also requires that the value strictly exceed the last printed one.",
+          "reviewer": "site-review-skkkM8CAUuGPrmU0Kw-LASBsyXzCQOh8nX84TYOo1TQ",
+          "scope": "The open claim ranges over all values. The finite assertion excludes further hits up to the historical index.",
+          "source_statement": "Amiram Eldar’s March 21, 2025 comment on Vincenzo Librandi’s OEIS A382082, retained in revision 39."
+        },
+        "dependencies": "Mathlib Fibonacci numbers, natural digit lists, base-ten digit decoding and finite sets.",
+        "domains": "Fibonacci values and nonnegative decimal integers.",
+        "evidence": {
+          "audit_sha256": "03e4530084f96a54136423589e1addd31397c79ff6ef2441f1a21152678772e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba1b5ae31a6a41c972b55f9edf287ccf630f11facaceb9b132dc9b29c61a4b28"
+        },
+        "nonvacuity": "Zero and the example one hundred forty-four both qualify, so the decimal predicate is realized.",
+        "preparer": "site-publication-6a871b9389bae085a9d908e877d967e272ae88be",
+        "reviewer": "site-review-skkkM8CAUuGPrmU0Kw-LASBsyXzCQOh8nX84TYOo1TQ",
+        "source_sha256": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae",
+        "target_digest": "a27d5d3bd24c642fae4bdf9130642533a59f1a8074ac068637db5efc18ff5d6a"
+      },
+      "source": {
+        "authors": [
+          "Amiram Eldar"
+        ],
+        "locator": "Vincenzo Librandi, OEIS A382082, revision thirty nine, lines two through six, last printed value and Amiram Eldar's comment on line six.",
+        "path": "README.md",
+        "prior_credit": "Amiram Eldar’s March 21, 2025 comment on Vincenzo Librandi’s OEIS A382082, retained in revision 39.",
+        "revision": "6a871b9389bae085a9d908e877d967e272ae88be",
+        "sha256": "bb69998126c2b612eab21d05e781abfa0176c7e0e1803b04267570c956da56ae"
+      },
+      "state": "ready",
+      "target_digest": "a27d5d3bd24c642fae4bdf9130642533a59f1a8074ac068637db5efc18ff5d6a"
     }
   }
 }
